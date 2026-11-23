@@ -4,7 +4,6 @@ use crate::algorithms::*;
 
 #[test]
 fn z_function() {
-    let t: usize = 2;
     let input: [&str; 2] = ["aaaasdfaaafsafaaaafdsfaaasdfaaaasdfaaa", "ACBACDACBACBACDA"];
     let results: [Vec<usize>; 2] = [
         vec![
@@ -13,7 +12,7 @@ fn z_function() {
         ],
         vec![16, 0, 0, 2, 0, 0, 5, 0, 0, 7, 0, 0, 2, 0, 0, 1],
     ];
-    for i in 0..t {
+    for i in 0..input.len() {
         let s: &str = input[i];
         let res: Vec<usize> = z_function::z_function(s);
         assert_eq!(results[i], res);

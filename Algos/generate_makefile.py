@@ -18,6 +18,7 @@ WIP: list[str] = [
     "Implicit_Treap",
     "Persistent_Disjoint_Set_Union",
     "Skip_List",
+    "Statistics",
 ]
 
 # file stuff

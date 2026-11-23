@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <functional>
 #include <iostream>
@@ -11,14 +12,15 @@
 #include <queue>
 #include <set>
 #include <string>
-#include <utility>
 #include <vector>
 
 #define sz(vec)  (static_cast<int>((vec).size()))
 #define all(vec) vec.begin(), vec.end()
 #define loop     for (;;)
+#define UR       _Pragma("unroll")
 
 using db = double;
+using st = std::size_t;
 using str = std::string;
 using u8 = unsigned char;
 using i32 = int;
@@ -28,28 +30,23 @@ using u64 = unsigned long long;
 using u128 = __uint128_t;
 
 void solve(void) {
-    int n , a , b;
+    st n; i64 a , b;
     std::cin >> n >> a >> b;
-    std::vector<int> vec(n + 1 , 0);
-    std::vector<int> pref(n + 1 , 0);
-    for(int i = 1 ; i <= n ; i++) {
-        std::cin >> vec[i];
-    }
-    std::sort(all(vec));
-    for(int i = 1 ; i <= n ; i++) {
-        pref[i] = vec[i] + pref[i - 1];
-    }
-    int curr = 0;
-    i64 res = 0LL;
-    for(int i = 1 ; i <= n ; i++) {
-        i64 l = b * (pref[i] - vec[curr] * i);
-        i64 r = b * (pref[n] - vec[curr] * (n - i));
-        i64 cr = a * (pref[i] - pref[curr]) + b * (pref[n] - vec[i] * (n - i));
-        if(cr < r) {
-            res += a * (pref[i] - pref[curr]) + l;
-            curr = i;
-        } else {
-            res += l;
+    std::vector<i64> vec(n);
+    for(auto &&v : vec) std::cin >> v;
+    auto cost = [](i64 a , i64 b) -> i64 {
+        return std::abs(a - b);
+    };
+    i64 curr = 0 , res = 0;
+    for(st i = 0 ; i < n ; i++) {
+        const auto &v = vec[i];
+        res += b * cost(v , curr);
+        std::cout << b * cost(v , curr) << "\n";
+        if(i + 1 < n and a * cost(v , curr) + b * cost(v , vec[i+1]) <= b * cost(curr , vec[i+1])) {
+            //res += a * cost(v , curr);
+            //std::cout << a * cost(v , curr) << "\n";
+            res += a * cost(v , curr) + b * cost(v , vec[i+1]);
+            curr = vec[i+1];
         }
     }
     std::cout << res << "\n";
@@ -62,7 +59,12 @@ int main(void) {
 
     int _{1};
     std::cin >> _;
-    while (_--) { solve(); }
+    while (_--) {
+        solve();
+    }
 
     return 0;
 }
+/*
+
+*/
