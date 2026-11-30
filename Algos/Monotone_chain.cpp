@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <utility>
 #include <vector>
@@ -62,6 +63,22 @@ std::vector<point<T>> convex_hull(std::vector<point<T>> points) {
     }
     hull.resize(k - 1);
     return hull;
+}
+
+template <typename T = int>
+long double convex_hull_len(const std::vector<point<T>> &vec) {
+    const std::size_t n = vec.size();
+    if (n <= 1) { return 0; }
+    auto dist = [](const point<T> &a, const point<T> &b) -> long double {
+        const long double dx = static_cast<long double>(b.x) - a.x;
+        const long double dy = static_cast<long double>(b.y) - a.y;
+        return std::sqrt(dx * dx + dy * dy);
+    };
+    long double res = 0;
+    for (std::size_t i = 0; i < n; i++) {
+        res += dist(vec[i], vec[(i + 1) % n]);
+    }
+    return res;
 }
 
 int main(void) {

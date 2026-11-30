@@ -2,6 +2,12 @@
 #include <iostream>
 #include <vector>
 
+
+template<typename T = int>
+struct Statistics {
+    Statistics(void) = default;
+};
+
 namespace stats {
 namespace estimator {
 template <typename T = int>
