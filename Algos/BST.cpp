@@ -77,6 +77,7 @@ struct binary_search_tree {
         }
         return false;
     }
+
     void _erase(const T &n, node *curr) {
         if (curr == nullptr) { return; }
         if (n == curr->val) {
@@ -121,19 +122,16 @@ struct binary_search_tree {
                 delete curr;
                 _sz--;
             } else {
-                node *succ{_find_successor(curr)};
-                if (succ) {
-                    auto buff{succ->val};
-                    _erase(buff, curr);
-                    curr->val = buff;
+                node *succ = _find_successor(curr);
+                curr->val = succ->val;
+                if (is_left(succ)) {
+                    succ->p->l = succ->r;
                 } else {
-                    node *pred{_find_predecessor(curr)};
-                    if (pred) {
-                        auto buff{pred->val};
-                        _erase(buff, curr);
-                        curr->val = buff;
-                    }
+                    succ->p->r = succ->r;
                 }
+                if (succ->r) { succ->r->p = succ->p; }
+                delete succ;
+                _sz--;
             }
         } else if (_op(n, curr->val)) {
             return _erase(n, curr->l);
@@ -141,16 +139,17 @@ struct binary_search_tree {
             return _erase(n, curr->r);
         }
     }
+
     node *_find_predecessor(node *n) {
         if (n->l) {
-            node *curr{n->l};
+            node *curr = n->l;
             while (curr->r) {
                 curr = curr->r;
             }
             return curr;
         }
-        node *curr{n->p};
-        node *buff{n};
+        node *curr = n->p;
+        node *buff = n;
         while (curr and buff == curr->l) {
             buff = curr;
             curr = curr->p;
@@ -159,14 +158,14 @@ struct binary_search_tree {
     }
     node *_find_successor(node *n) {
         if (n->r) {
-            node *curr{n->r};
+            node *curr = n->r;
             while (curr->l) {
                 curr = curr->l;
             }
             return curr;
         }
-        node *curr{n->p};
-        node *buff{n};
+        node *curr = n->p;
+        node *buff = n;
         while (curr and buff == curr->r) {
             buff = curr;
             curr = curr->p;
@@ -206,7 +205,9 @@ struct binary_search_tree {
         }
     }
     void DSW(void) {
-        auto l_rotate = [](node *&a) -> void {
+        if (_root == nullptr or _sz < 2) { return; }
+        auto l_rotate = [this](node *a) -> node * {
+            if (a == nullptr or a->r == nullptr) { return a; }
             node *b = a->r;
             a->r = b->l;
             if (b->l) { b->l->p = a; }
@@ -217,12 +218,16 @@ struct binary_search_tree {
                 } else {
                     a->p->r = b;
                 }
+            } else {
+                _root = b;
             }
             b->l = a;
             a->p = b;
+            return b;
         };
-        auto r_rotate = [](node *&a) -> void {
-            node *&b = a->l;
+        auto r_rotate = [this](node *a) -> node * {
+            if (a == nullptr or a->l == nullptr) { return a; }
+            node *b = a->l;
             a->l = b->r;
             if (b->r) { b->r->p = a; }
             b->p = a->p;
@@ -232,20 +237,42 @@ struct binary_search_tree {
                 } else {
                     a->p->r = b;
                 }
+            } else {
+                _root = b;
             }
             b->r = a;
             a->p = b;
+            return b;
         };
-        node *&curr = _root;
-        // while (curr) {
-        //     while (curr->l != nullptr) {
-        r_rotate(curr);
-        std::cout << curr->val << "\n";
-        //         curr = curr->p;
-        //     }
-        //     curr = curr->r;
-        // }
-        // _root = curr;
+
+        node *curr = _root;
+        while (curr != nullptr) {
+            if (curr->l != nullptr) {
+                curr = r_rotate(curr);
+            } else {
+                curr = curr->r;
+            }
+        }
+
+        auto compress = [&l_rotate, this](std::size_t count) -> void {
+            node *scanner = _root;
+            for (std::size_t i = 0; i < count and scanner != nullptr; i++) {
+                scanner = l_rotate(scanner);
+                scanner = scanner->r;
+            }
+        };
+
+        std::size_t m = 1;
+        while (m <= _sz) {
+            m <<= 1;
+        }
+        m = (m >> 1) - 1;
+
+        compress(_sz - m);
+        while (m > 1) {
+            m >>= 1;
+            compress(m);
+        }
     }
     [[nodiscard]] std::size_t size(void) const {
         return _sz;
@@ -327,46 +354,29 @@ static constexpr auto op = [](const auto &l, const auto &r) -> auto { return l <
 using bst = binary_search_tree<long long, decltype(op), true, true>;
 
 int main(void) {
-    // bst t(0);
-    //
-    // t.insert(69);
-    // t.insert(69);
-    // t.insert(-1);
-    // std::cout << t.find(69) << "\n";
-    // std::cout << t.find(67) << "\n";
-    // t.insert(1);
-    // t.insert(10);
-    // t.insert(-2);
-    // t.insert(9);
-    // t.insert(11);
-    // t.erase(10);
-    // t.erase(69);
-    // auto vec = t.output();
-    // for (const auto &v : vec) {
-    //     std::cout << v << " ";
-    // }
-    // std::cout << "\n";
-    //
-    // t.validate();
-    // t.DSW();
-    // t.validate();
-    bst t(10);
-    t.insert(5);
-    t.insert(2);
+    bst t(0);
+
+    t.insert(69);
+    t.insert(69);
+    t.insert(-1);
+    std::cout << t.find(69) << "\n";
+    std::cout << t.find(67) << "\n";
     t.insert(1);
+    t.insert(10);
+    t.insert(-2);
+    t.insert(9);
+    t.insert(11);
+    t.erase(10);
+    t.erase(69);
     auto vec = t.output();
     for (const auto &v : vec) {
         std::cout << v << " ";
     }
     std::cout << "\n";
+
     t.validate();
     t.DSW();
     t.validate();
-    vec = t.output();
-    for (const auto &v : vec) {
-        std::cout << v << " ";
-    }
-    std::cout << "\n";
 
     return 0;
 }

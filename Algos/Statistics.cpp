@@ -2,8 +2,7 @@
 #include <iostream>
 #include <vector>
 
-
-template<typename T = int>
+template <typename T = int>
 struct Statistics {
     Statistics(void) = default;
 };
