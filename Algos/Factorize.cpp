@@ -4,20 +4,21 @@
 
 template <typename T = int>
 std::vector<T> sep_factors(T n) {
-    std::set<T> res;
-    for (int i = 2; i * i <= n; i++) {
-        while (n % i == 0) {
-            res.insert(i);
-            n /= i;
+    std::vector<T> res;
+    for (T i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            res.push_back(i);
+            while (n % i == 0) {
+                n /= i;
+            }
         }
     }
-    if (n > 1) { res.insert(n); }
-    return std::vector<T>(res.begin(), res.end());
+    if (n > 1) { res.push_back(n); }
+    return res;
 }
-
 template <typename T = int>
-int cnt_factors(T n) {
-    int res{0};
+size_t cnt_factors(T n) {
+    size_t res = 0;
     for (int i = 2; i * i <= n; i++) {
         if (n % i == 0) {
             res++;
@@ -33,7 +34,7 @@ int cnt_factors(T n) {
 template <typename T = int>
 std::vector<T> factorize(T n) {
     std::vector<T> res;
-    for (int i = 2; i * i <= n; i++) {
+    for (T i = 2; i * i <= n; i++) {
         while (n % i == 0) {
             res.push_back(i);
             n /= i;
@@ -62,12 +63,15 @@ std::vector<T> factorize_blobs(T n) {
 
 template <typename T = int>
 std::vector<T> factorize_all(T n) {
-    std::vector<T> res;
-    for (T i = 2; i * i <= n; i++) {
-        if (n % i == 0) { res.push_back(i); }
+    std::vector<T> small, large;
+    for (T i = 1; i * i <= n; i++) {
+        if (n % i == 0) {
+            small.push_back(i);
+            if (i * i != n) { large.push_back(n / i); }
+        }
     }
-    res.push_back(n);
-    return res;
+    small.insert(small.end(), large.rbegin(), large.rend());
+    return small;
 }
 
 int main(void) {
