@@ -17,11 +17,11 @@ struct fenwick {
         _vec.assign(_size, 0);
     }
 
-    fenwick(const std::vector<T> &init)
-        : _size((int) init.size() + 1) {
+    fenwick(const std::vector<T> &vec)
+        : _size((int) vec.size() + 1) {
         _vec.assign(_size, 0);
-        for (int i = 0; i < (int) init.size(); i++) {
-            add(i, init[i]);
+        for (int i = 0; i < (int) vec.size(); i++) {
+            add(i, vec[i]);
         }
     }
 

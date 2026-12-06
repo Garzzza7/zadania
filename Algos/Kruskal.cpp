@@ -1,81 +1,87 @@
 #include <algorithm>
 #include <iostream>
+#include <map>
 #include <vector>
+
+// tested on: https://judge.yosupo.jp/problem/minimum_spanning_tree
 
 template <typename T = int>
 struct kruscal {
+    using edge = std::tuple<int, int, T>;
+
    private:
-    template <typename TT = int>
-    struct _edge_type {
-        int u, v;
-        TT weight;
-        _edge_type(const int &u, const int &v, const TT &weight)
-            : u(u),
-              v(v),
-              weight(weight) {
+    std::vector<edge> _edges;
+    std::vector<int> _par, _r;
+    inline int _find(int v) {
+        if (v == _par[v]) return v;
+        return _par[v] = _find(_par[v]);
+    }
+    void _unite(int a, int b) {
+        a = _find(a), b = _find(b);
+        if (a != b) {
+            if (_r[a] < _r[b]) std::swap(a, b);
+            _par[b] = a;
+            _r[a] += _r[a] == _r[b];
         }
-    };
-    using edge = _edge_type<T>;
-    std::vector<edge> _mst, _edges;
-    std::vector<int> _parent, _rank;
+    }
 
    public:
-    kruscal(const int &n) {
-        _parent = std::vector<int>(n);
-        _rank = std::vector<int>(n, 0);
-        for (int i = 0; i < n; i++) {
-            _parent[i] = i;
-        }
+    kruscal(int n)
+        : _par(n),
+          _r(n, 0) {
     }
-
-    void add_edge(const int &u, const int &v, const T &weight) {
-        _edges.push_back(edge(u, v, weight));
+    void add_edge(int u, int v, const T &w) {
+        _edges.push_back({u, v, w});
     }
-
-    int find(const int &v) {
-        if (v == _parent[v]) { return v; }
-        return _parent[v] = find(_parent[v]);
-    }
-
-    void union_by_rank(int a, int b) {
-        a = find(a);
-        b = find(b);
-        if (a != b) {
-            if (_rank[a] < _rank[b]) { std::swap(a, b); }
-            _parent[b] = a;
-            _rank[a] += _rank[a] == _rank[b];
-        }
-    }
-
     std::vector<edge> calc_mst(void) {
+        for (int i = 0; i < _par.size(); i++) {
+            _par[i] = i;
+            _r[i] = 0;
+        }
+        std::vector<edge> mst;
         std::sort(_edges.begin(), _edges.end(),
-                  [](const edge &l, const edge &r) { return l.weight < r.weight; });
-        for (const auto &edge : _edges) {
-            if (not(find(edge.u) == find(edge.v))) {
-                _mst.push_back(edge);
-                union_by_rank(edge.u, edge.v);
+                  [](const edge &l, const edge &r) { return std::get<2>(l) < std::get<2>(r); });
+        for (const auto &[u, v, w] : _edges) {
+            if (_find(u) != _find(v)) {
+                mst.push_back({u, v, w});
+                _unite(u, v);
             }
         }
-        return _mst;
+        return mst;
     }
 };
 
 int main(void) {
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+    std::cout.tie(nullptr);
+
     int n, m;
     std::cin >> n >> m;
 
-    kruscal<int> graph(n);
+    kruscal<long long> krus(n);
+    std::map<std::tuple<int, int, long long>, std::size_t> map;
+    std::size_t i = 0;
     while (m--) {
         int u, v;
-        int w;
+        long long w;
         std::cin >> u >> v >> w;
-        graph.add_edge(u, v, w);
+        krus.add_edge(u, v, w);
+        map[{u, v, w}] = i++;
     }
 
-    const auto res{graph.calc_mst()};
+    auto mst = krus.calc_mst();
+    unsigned long long tot = 0ULL;
 
-    for (const auto &[u, v, weight] : res) {
-        std::cout << u << " -> " << v << " with weight " << weight << "\n";
+    std::vector<int> res;
+    for (const auto &[u, v, w] : mst) {
+        tot += w;
+        res.push_back(map[{u, v, w}]);
     }
+    std::cout << tot << "\n";
+    for (const auto &v : res) {
+        std::cout << v << " ";
+    }
+    std::cout << "\n";
     return 0;
 }

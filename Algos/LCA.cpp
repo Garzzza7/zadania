@@ -11,37 +11,37 @@ struct lca {
     template <typename TT, typename OP, TT NEUTRAL>
     struct _sparse_table {
         _sparse_table(void) {};
-        int __size{};
-        int __LOG{};
-        static constexpr OP op{};
-        std::vector<std::vector<std::pair<TT, TT>>> __vec;
-        std::vector<unsigned long long> __precalc_log;
+        int _size{};
+        int _LOG{};
+        static constexpr OP _op{};
+        std::vector<std::vector<std::pair<TT, TT>>> _vec;
+        std::vector<unsigned long long> _precalc_log;
         _sparse_table(const std::vector<TT> &init, const std::vector<TT> &euler)
-            : __size((int) init.size()) {
+            : _size((int) init.size()) {
             assert(init.size() == euler.size());
-            while (1 << __LOG < __size) {
-                __LOG++;
+            while (1 << _LOG < _size) {
+                _LOG++;
             }
-            __vec = std::vector(__LOG, std::vector(__size, std::pair<TT, TT>(NEUTRAL, 0)));
-            __precalc_log = std::vector(1 << __LOG, 0ULL);
-            for (int i = 0; i < __size; i++) {
-                __vec[0][i] = {init[i], euler[i]};
+            _vec = std::vector(_LOG, std::vector(_size, std::pair<TT, TT>(NEUTRAL, 0)));
+            _precalc_log = std::vector(1 << _LOG, 0ULL);
+            for (int i = 0; i < _size; i++) {
+                _vec[0][i] = {init[i], euler[i]};
             }
-            for (int i = 1; i <= __LOG; i++) {
-                for (int j = 0; j + (1 << i) <= __size; j++) {
-                    __vec[i][j] = op(__vec[i - 1][j], __vec[i - 1][j + (1 << (i - 1))]);
+            for (int i = 1; i <= _LOG; i++) {
+                for (int j = 0; j + (1 << i) <= _size; j++) {
+                    _vec[i][j] = _op(_vec[i - 1][j], _vec[i - 1][j + (1 << (i - 1))]);
                 }
             }
-            for (int i = 0; i < __LOG; i++) {
+            for (int i = 0; i < _LOG; i++) {
                 for (int j = (1 << i); j < (1 << (i + 1)); j++) {
-                    __precalc_log[j] = i;
+                    _precalc_log[j] = i;
                 }
             }
         }
 
         [[nodiscard]] TT query(const int &L, const int &R) const {
-            const auto log = __precalc_log[R - L];
-            return op(__vec[log][L], __vec[log][R - (1 << log)]).second;
+            const auto log = _precalc_log[R - L];
+            return _op(_vec[log][L], _vec[log][R - (1 << log)]).second;
         }
     };
     static constexpr auto op = [](const auto &l, const auto &r) -> auto {

@@ -4,7 +4,7 @@
 
 template <typename T = double>
 struct circle {
-    [[maybe_unused]] static constexpr double pi{std::numbers::pi};
+    [[maybe_unused]] static constexpr double PI{std::numbers::pi};
     T x, y, r;
 
     circle(void)
@@ -19,7 +19,7 @@ struct circle {
           r(r) {
     }
 
-    bool is_kiss(const circle<T> &c) {
+    bool is_kissing(const circle<T> &c) {
         const T dx{this->x - c.x};
         const T dy{this->y - c.y};
         return ((dx * dx) + (dy * dy)) == (this->r + c.r) * (this->r + c.r);
@@ -42,11 +42,11 @@ struct circle {
     }
 
     T circum(void) {
-        return (T) 2 * pi * r;
+        return (T) 2 * PI * r;
     }
 
     T area(void) {
-        return pi * r * r;
+        return PI * r * r;
     }
 
     std::vector<std::pair<T, T>> intersections(const circle<T> &c) {
@@ -75,7 +75,7 @@ int main(void) {
     }
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {
-            std::cout << vec[i].is_kiss(vec[j]) << "\n";
+            std::cout << vec[i].is_kissing(vec[j]) << "\n";
         }
     }
 
