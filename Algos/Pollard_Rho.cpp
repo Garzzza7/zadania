@@ -7,6 +7,7 @@
 #include <vector>
 
 // tested on: https://judge.yosupo.jp/problem/factorize
+// TODO: total factorization?
 
 struct factorizer {
    private:

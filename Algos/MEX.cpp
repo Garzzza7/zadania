@@ -5,9 +5,9 @@ template <typename T = int>
 T mex(const std::vector<T> &vec) {
     std::vector<char> f(vec.size() + 1, false);
     for (const auto &i : vec) {
-        if (i <= (int) (vec.size())) { f[i] = true; }
+        if (i <= (T) (vec.size())) { f[i] = true; }
     }
-    T res{0};
+    T res = 0;
     while (f[res]) {
         res++;
     }
