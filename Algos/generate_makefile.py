@@ -19,6 +19,8 @@ WIP: list[str] = [
     "Persistent_Disjoint_Set_Union",
     "Skip_List",
     "Statistics",
+    "Statistics",
+    "Centroid_Decomposition",
 ]
 
 # file stuff

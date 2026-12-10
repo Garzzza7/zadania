@@ -17,7 +17,7 @@ struct kosaraju {
     int _cnt_components{0};
     std::map<T, std::vector<T>> _scc;
 
-    void _dfs1(const T &v) {
+    inline void _dfs1(const T &v) {
         _vis[v] = true;
         for (const auto &vv : _adj[v]) {
             if (not _vis[vv]) { _dfs1(vv); }
@@ -25,7 +25,7 @@ struct kosaraju {
         _out.push(v);
     }
 
-    void _dfs2(const T &v) {
+    inline void _dfs2(const T &v) {
         _scc[_cnt_components].push_back(v);
         _vis[v] = true;
         for (const auto &vv : _rev_adj[v]) {

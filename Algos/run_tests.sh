@@ -22,18 +22,18 @@ ygreen=$(tput setaf 2)
 cnt_passed=0
 cnt_failed=0
 cnt_aborted=0
-if [[ ! "$(./2D_Prefix_Sum.sol <2D_Prefix_Sum.txt)" ]]; then
-printf "${red}ABORT at 2D_Prefix_Sum.${normal}\n"
+if [[ ! "$(./Ackermann_function.sol <Ackermann_function.txt)" ]]; then
+printf "${red}ABORT at Ackermann_function.${normal}\n"
 cnt_aborted=$((cnt_aborted + 1))
-elif [ "$(./2D_Prefix_Sum.sol <2D_Prefix_Sum.txt)" == "$(cat 2D_Prefix_Sum.test)" ]; then
-printf "${green}2D_Prefix_Sum Passed.${normal}\n"
+elif [ "$(./Ackermann_function.sol <Ackermann_function.txt)" == "$(cat Ackermann_function.test)" ]; then
+printf "${green}Ackermann_function Passed.${normal}\n"
 cnt_passed=$((cnt_passed + 1))
 else
-printf "${red}2D_Prefix_Sum Failed.\n"
+printf "${red}Ackermann_function Failed.\n"
 printf "${red} Got:\n"
-printf "${red}$(./2D_Prefix_Sum.sol <2D_Prefix_Sum.txt)\n"
+printf "${red}$(./Ackermann_function.sol <Ackermann_function.txt)\n"
 printf "${red} Should be:\n"
-printf "${red}$(cat 2D_Prefix_Sum.test)${normal}\n"
+printf "${red}$(cat Ackermann_function.test)${normal}\n"
 cnt_failed=$((cnt_failed + 1))
 fi
 if [[ ! "$(./Aho_Corasick.sol <Aho_Corasick.txt)" ]]; then
@@ -764,6 +764,20 @@ printf "${red} Should be:\n"
 printf "${red}$(cat Huffman_Coding.test)${normal}\n"
 cnt_failed=$((cnt_failed + 1))
 fi
+if [[ ! "$(./IE2D.sol <IE2D.txt)" ]]; then
+printf "${red}ABORT at IE2D.${normal}\n"
+cnt_aborted=$((cnt_aborted + 1))
+elif [ "$(./IE2D.sol <IE2D.txt)" == "$(cat IE2D.test)" ]; then
+printf "${green}IE2D Passed.${normal}\n"
+cnt_passed=$((cnt_passed + 1))
+else
+printf "${red}IE2D Failed.\n"
+printf "${red} Got:\n"
+printf "${red}$(./IE2D.sol <IE2D.txt)\n"
+printf "${red} Should be:\n"
+printf "${red}$(cat IE2D.test)${normal}\n"
+cnt_failed=$((cnt_failed + 1))
+fi
 if [[ ! "$(./In_Out_Ancestor.sol <In_Out_Ancestor.txt)" ]]; then
 printf "${red}ABORT at In_Out_Ancestor.${normal}\n"
 cnt_aborted=$((cnt_aborted + 1))
@@ -1350,6 +1364,20 @@ printf "${red} Got:\n"
 printf "${red}$(./Simple_Polygon.sol <Simple_Polygon.txt)\n"
 printf "${red} Should be:\n"
 printf "${red}$(cat Simple_Polygon.test)${normal}\n"
+cnt_failed=$((cnt_failed + 1))
+fi
+if [[ ! "$(./Skew_heap.sol <Skew_heap.txt)" ]]; then
+printf "${red}ABORT at Skew_heap.${normal}\n"
+cnt_aborted=$((cnt_aborted + 1))
+elif [ "$(./Skew_heap.sol <Skew_heap.txt)" == "$(cat Skew_heap.test)" ]; then
+printf "${green}Skew_heap Passed.${normal}\n"
+cnt_passed=$((cnt_passed + 1))
+else
+printf "${red}Skew_heap Failed.\n"
+printf "${red} Got:\n"
+printf "${red}$(./Skew_heap.sol <Skew_heap.txt)\n"
+printf "${red} Should be:\n"
+printf "${red}$(cat Skew_heap.test)${normal}\n"
 cnt_failed=$((cnt_failed + 1))
 fi
 if [[ ! "$(./Sparse_Table.sol <Sparse_Table.txt)" ]]; then

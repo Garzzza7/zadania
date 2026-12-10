@@ -3,7 +3,7 @@
 
 template <typename T = int>
 std::vector<T> euler_tour(const std::vector<std::vector<T>> &adj, T root = 0) {
-    const int n = (int) adj.size();
+    std::size_t n = adj.size();
     std::vector<T> euler;
     std::vector<char> visited(n, false);
     auto dfs = [&](const auto &self, const int v) -> void {
