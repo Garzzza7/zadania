@@ -7,7 +7,7 @@ template <typename T, typename OP>
 struct disjoint_sparse_table {
    private:
     int _size{}, _LOG{0};
-    static constexpr OP op{};
+    static constexpr OP _op{};
     std::vector<std::vector<T>> _vec;
     std::vector<T> _base;
     std::vector<unsigned long long> _precalc_log;
@@ -28,11 +28,11 @@ struct disjoint_sparse_table {
                 int r = std::min(mid + padding, _size);
                 // leftside suffix
                 for (int iter = mid - 2; iter >= l; iter--) {
-                    _vec[i][iter] = op(_vec[i][iter + 1], _base[iter]);
+                    _vec[i][iter] = _op(_vec[i][iter + 1], _base[iter]);
                 }
                 // rightside prefix
                 for (int iter = mid + 1; iter < r; iter++) {
-                    _vec[i][iter] = op(_vec[i][iter - 1], _base[iter]);
+                    _vec[i][iter] = _op(_vec[i][iter - 1], _base[iter]);
                 }
             }
         }
@@ -47,7 +47,7 @@ struct disjoint_sparse_table {
         // [L , R)
         if (R - L == 1) { return _base[L]; }
         const auto log = _precalc_log[L ^ (R - 1)];
-        return op(_vec[log][L], _vec[log][R - 1]);
+        return _op(_vec[log][L], _vec[log][R - 1]);
     }
 };
 
